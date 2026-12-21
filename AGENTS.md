@@ -71,6 +71,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 핵심 메시지 계승·발전: *"태양처럼 빛나도록, 그림자처럼 늘 곁에서"*, *"기술이 권리가 되고, 권리가 자금이 되도록"*
   - 지식재산권 확보 → 기술사업화까지의 원스톱 지원, IP 금융 및 기업 성장 지원
   - 최신 수행 사례·실적 및 **지속적으로 업데이트할 수 있는 구조**
+- **메뉴·문구 원칙 (2026-12-21 사용자 피드백: "AI 티가 난다, 실제 기업 메뉴처럼 보이지 않는다")**:
+  - 메뉴와 제목은 **회사가 하는 일의 이름**으로 쓴다(회사소개, IP금융, 기업인증·연구소, 수행실적, 고객지원…). 페이지 안의 도표·위젯 이름을 메뉴로 올리지 않는다.
+  - 제목에 구호·질문("지금 무엇이 필요하세요?")을 쓰지 않는다. "눌러 보세요" 같은 조작 안내, "A가 아니라 B입니다", 줄표(—) 남발, 영문 소제목(WHY MIREYUN 류), 제목 끝 색깔 마침표도 금지. 구호는 클라이언트 핵심 메시지만 첫 화면·푸터에 한 번 쓴다.
+  - 가운뎃점은 붙여 쓴다("융자·보증"). 단 그룹 `processContent.network[].items`는 화면 코드가 `" · "`로 나누므로 띄어 쓴 형태를 유지한다.
+  - 날짜가 확인되지 않은 소식, "연계 예정"·"준비 중" 채널 목록, AI 생성 사진은 싣지 않는다.
 
 ### 3-4. 다국어·채널·스코프·일정
 - **다국어**: **한국어 / 영어(KR/EN) 전환 필수**.
@@ -108,18 +113,22 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 라우트: `/v6`, `/v6/en` (그룹 메인 집중 구현) + `/v6/ip`, `/v6/biz`, `/v6/dream`, `/v6/en/ip`, `/v6/en/biz`, `/v6/en/dream` (독립 서브도메인 연결 안내 스텁)
 - `src/app/(v7)/`, `src/drafts/v7/`, `public/v7/` — **v7 Sovereign Group**: 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings) × 클라이언트 지정 3대 레퍼런스(기흥·한화·특허법인 BLT) 통합 시안. AI 장식(`+ [03]`·파스텔 SaaS 카드·과한 라운드)을 완전 배제하고, 순백(`#FFFFFF`)·오프화이트(`#F7F6F3`)·딥 차콜(`#101419`) 캔버스 위에 3개 독립 법인(특허법률사무소·주식회사·사단법인) 시그니처 딥톤(`#12543F`/`#0D4A7A`/`#862642`), AE 프리로더·`SplitText`·롤링 텍스트, 100dvh 풀블리드 WebM Hero + 3법인 퀵 엔트리 바, Richemont×Investor AB 0px 직각 1px 3단 법인 그리드 + BLT 원형 화살표(`↗`), 매트 다크 밑줄형 3탭 비전으로 구성
   - 라우트: `/v7`, `/v7/en` + `/v7/{ip,biz,dream}`, `/v7/en/{ip,biz,dream}`
-  - 산하 세 사이트(`/v7/ip`·`/v7/biz`·`/v7/dream`)는 모두 아래의 독립 라우트 그룹이 담당한다(예전 공용 상세 페이지 `BusinessDetailPage.tsx`는 2026-12-21 삭제, `content/details.ts`는 자료로 유지). 메인에는 `sections/Process.tsx`(#process "일하는 방식") 추가
-- `src/app/(dream)/`, `src/drafts/v7/dream/` — **(사)꿈을 키우는 세상 독립 사이트** (2026-12-14, V7 산하). 그룹 V7과 **루트 레이아웃·CSS(`dream.css`, `dr-` 접두어)·메뉴가 완전히 분리**된 4페이지 사이트
-  - 라우트: `/v7/dream`(홈) · `/v7/dream/{about,programs,news}` + 영문 `/v7/en/dream/**` (기존 `(v7)/v7/dream` 스텁과 `BusinessPortalStub.tsx`는 삭제)
-  - 콘텐츠: `content/{org,programs,news,home}.ts` (출처 dreamtogether.kr), 언어·경로: `i18n.ts`(`dreamHref()` 한 곳에서 URL 생성, 중국어·몽골어는 `status: "planned"`)
+  - 산하 세 사이트(`/v7/ip`·`/v7/biz`·`/v7/dream`)는 모두 아래의 독립 라우트 그룹이 담당한다(예전 공용 상세 페이지 `BusinessDetailPage.tsx`는 2026-12-21 삭제, `content/details.ts`는 자료로 유지). 메인 섹션 순서: `Hero` → `Businesses`(#businesses 계열사) → `KineticStatement`(#philosophy 그룹 소개) → `Process`(#process 사업 체계) → `Values`(#values 고객별 서비스 + 기관 지정·협력) → `News`(#news 소식·자료) → `Footer`(#contact 그룹 문의)
+  - `content/businesses.ts`의 `entityHighlights`·`content/group.ts`의 `valuesContent.customers`·`content/news.ts`의 `path`는 계열사 사이트의 섹션 id로 바로 연결한다 → **계열사 메뉴의 hash를 바꾸면 이 세 곳도 함께 고칠 것.** 공식 채널은 `businesses[].sns[].href`에 주소를 넣으면 푸터에 나타난다.
+- `src/app/(dream)/`, `src/drafts/v7/dream/` — **(사)꿈을 키우는 세상 독립 사이트** (2026-12-14, V7 산하). 그룹 V7과 **루트 레이아웃·CSS(`dream.css`, `dr-` 접두어)·메뉴가 완전히 분리**된 5페이지 사이트
+  - 라우트: `/v7/dream`(홈) · `/v7/dream/{about,programs,news,support}` + 영문 `/v7/en/dream/**`
+  - 메뉴: 법인소개 · 주요사업 · 알림마당 · 후원·참여 (`content/org.ts` `nav`)
+  - 콘텐츠: `content/{org,programs,news,gallery,support,home}.ts` (출처 dreamtogether.kr), 언어·경로: `i18n.ts`(`dreamHref()` 한 곳에서 URL 생성, 중국어·몽골어는 `status: "planned"`)
 - `src/app/(ip)/`, `src/drafts/v7/ip/` — **국제특허법률사무소 미래연 독립 사이트** (2026-12-15, V7 산하). 콘셉트 **"Bright Idea Lab"** — 그룹 메인과 다른 독자 디자인: 떠 있는 알약형 메뉴, 둥근 딥그린 무대(`.ip-stage`) + 커서를 따라오는 민트 광원(`.ip-orb`), 둥근 카드·알약 버튼·점 배지, 가로로 흐르는 업무 카드, 오른쪽 빠른 메뉴, 큰 워드마크 푸터 (딥그린 `#12543f`·민트, **Pretendard 단일 — 고정폭 서체·모눈·도면 번호·FIG 캡션 금지**). 전용 루트 레이아웃·CSS(`ip.css`, `ip-` 접두어)
-  - 라우트: `/v7/ip`(홈) · `/v7/ip/{about,practice,results,contact}` + 영문 `/v7/en/ip/**` (기존 `(v7)/v7/ip` 단일 상세 페이지는 삭제)
-  - 콘텐츠: `content/{firm,practice,results,home}.ts` — `practice.ts`는 `drafts/v7/content/details.ts`의 ip 블록을 재사용, `results.ts`는 72건 실적(KR/EN·분야 태그), 언어·경로: `i18n.ts`(`ipHref()`, 중국어·일본어 `planned`)
+  - 라우트: `/v7/ip`(홈) · `/v7/ip/{about,practice,results,contact}` + 영문 `/v7/en/ip/**`
+  - 메뉴: 사무소 소개 · 업무 분야 · 수행 실적 · 상담 안내 (`content/firm.ts` `nav`)
+  - 콘텐츠: `content/{firm,practice,results,faq,home}.ts` — `practice.ts`는 특허 등급(S/A/B/C) 내용을 `drafts/v7/content/details.ts`에서 가져오고, `results.ts`는 72건 실적(KR/EN·분야 태그), 언어·경로: `i18n.ts`(`ipHref()`, 중국어·일본어 `planned`)
   - 사진 자리: `components/ui.tsx`의 `PhotoSlot`(빗금 + "사진 필요" 표시, `data-photo-slot`)
 - `src/app/(biz)/`, `src/drafts/v7/biz/` — **㈜솔투미래연 독립 사이트** (2026-12-21, V7 산하). 콘셉트 **"성장의 획"** — 로고의 청록색 '2' 붓획을 히어로 붓결 캔버스·5단계 곡선·푸터로, 오르는 계단을 자금 5종·기술이전 로드맵·진단 막대로 반복한다. 남색 `#1e2a5e` → 파랑 → 청록 `#12aebf`, Pretendard 가는 300 + 굵은 700 대비, 사진 없음. 전용 루트 레이아웃·CSS(`biz.css`, `bz-` 접두어)
-  - 라우트: `/v7/biz`(홈) · `/v7/biz/{about,finance,technology,growth,contact}` + 영문 `/v7/en/biz/**`
-  - 콘텐츠: `content/{company,home,funding,technology,growth,diagnosis}.ts`, 언어·경로: `i18n.ts`(`bizHref()`, 중국어·일본어 `planned`)
-  - 핵심 컴포넌트: `StrokeField`(붓결 캔버스), `NeedFinder`(지금 필요한 것 고르기), `FundingStairs`(자금 계단), `MatchField`(기술 ↔ 수요 기업), `StampCard`(인증 도장 카드), `Road`(5단계 획), `Diagnosis`(6문항 사전진단 → `ContactForm`에 첨부 + 상담 분야 자동 선택), `SmkSheet`, `TaxTimeline`, `Checklist`
+  - 라우트: `/v7/biz`(홈) · `/v7/biz/{about,finance,technology,growth,results,contact}` + 영문 `/v7/en/biz/**`
+  - 메뉴: 회사소개 · IP금융 · 기술거래·사업화 · 기업인증·연구소 · 수행실적 · 고객지원 (`content/company.ts` `nav`)
+  - 콘텐츠: `content/{company,home,funding,technology,growth,records,service,diagnosis}.ts`(실적 `records.ts`, 상담 절차·FAQ `service.ts`), 언어·경로: `i18n.ts`(`bizHref()`, 중국어·일본어 `planned`)
+  - 핵심 컴포넌트: `StrokeField`(붓결 캔버스), `ServiceBlock`(서비스 소개 한 단), `BusinessAreas`(홈 사업 분야 목록), `RecordTable`(실적 표), `Faq`, `FundingStairs`(자금 계단), `MatchField`(기술 ↔ 수요 기업), `Road`(5단계 획), `Diagnosis`(6문항 사전진단 → `ContactForm`에 첨부 + 상담 분야 자동 선택), `SmkSheet`, `TaxTimeline`, `Checklist`
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
 - `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`, `v7`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
@@ -128,7 +137,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-21 — ㈜솔투미래연 독립 사이트 `/v7/biz` KR/EN 6페이지 제작 + 특허 사이트 구성원 목록 삭제, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
+### 현재 상태 (2026-12-21 저녁 — V7 그룹·계열사 3곳 메뉴와 콘텐츠를 실제 기업 홈페이지 방식으로 전면 정리, 빌드·화면·링크·Pages 점검 완료, **커밋·push 완료**)
+- "AI 티가 난다, 메뉴가 정보 나열 같다"는 사용자 피드백으로 `/v7`, `/v7/ip`, `/v7/biz`, `/v7/dream`(KR/EN 36페이지)의 메뉴·제목·본문을 다시 썼다. 디자인 콘셉트와 대표 인터랙션(붓획·자금 계단·꿈의 원·업무 카드·사전진단)은 유지. 원칙은 3-3.
+- 새 페이지: 솔투 **수행실적** `/v7/biz/results`, 꿈키세 **후원·참여** `/v7/dream/support`.
+- 특허 상담 페이지에서 사전진단을 마치고 같은 페이지의 신청서로 갈 때 결과가 첨부되지 않던 문제를 고침(`DIAG_EVENT`).
+- 클라이언트 승인이 필요한 새 문구는 아래 TODO "2026-12-21 문구 확인" 참고.
+
+### 이전 상태 (2026-12-21 — ㈜솔투미래연 독립 사이트 `/v7/biz` KR/EN 6페이지 제작 + 특허 사이트 구성원 목록 삭제, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
 - **2026-12-22 클라이언트 미팅용.** `/v7/biz`는 초린님 시안(`https://sol2mireyun-backup.pages.dev/v7-biz/`)의 좋은 구성(슬로건, 3사업 구분, 과제 선택, 5단계, 6문항 진단, 준비 자료, 협력 네트워크)을 우리 V7 체계에 맞춰 다시 만든 **두 번째 시안**이다. 두 시안을 나란히 보여 줄 수 있다.
 - 이로써 V7은 그룹 메인 + 산하 세 사이트(특허·솔투·꿈키세)가 모두 독립 사이트로 갖춰졌다. 그룹 메인의 솔투 주요 업무 칩은 `/v7/biz/{finance,growth,technology}#…`로 새 탭 연결.
 - `/v7/ip/about`(KR/EN)의 변리사·구성원 4칸 목록은 클라이언트 요청으로 삭제. "전문 인력" 자격 설명과 대표 변리사 소개는 유지.
@@ -165,9 +180,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - [x] V6 심플화(`4d2f371`)·V7(`1ac7696`) 커밋 및 `origin/drafts-unified` push 완료 (2026-12-08, Antigravity)
 - [x] V5·V6 `Hero.tsx` 배경 영상 404 수정 — `/v5/hero-bg.webm`(`video/webm`)으로 교체 + 영상 표시 누락 보완 (2026-12-12, **커밋·push 전**)
 - [ ] `public/v5/hero-bg.webm`이 **4096×2160(4K)·21.6초·19.6MB** → 1920×1080 재인코딩(3~6MB 목표) 및 iOS 구버전용 MP4(H.264) 폴백 검토
-- [ ] 허브(`/`) 카드 문구의 "AI 장식·파스텔 카드를 걷어낸" 등 내부 작업 용어를 클라이언트용 문구로 정리 (`src/lib/drafts.ts` v7 summary)
+- [x] 허브(`/`) v7 카드 문구의 내부 작업 용어 정리 (2026-12-21, `src/lib/drafts.ts`)
+- [x] V7 그룹·계열사 3곳 메뉴·콘텐츠 전면 정리 (2026-12-21, 커밋·push 완료)
+- [ ] **2026-12-21 문구 확인(클라이언트)**: ① 솔투 대표 인사말, 특허사무소 개요, 꿈키세 인사말(기존 자료를 다듬은 초안) ② 특허 FAQ·업무 안내의 법정 기간(공지예외 12개월, 우선권 12/6개월, 심사청구 3년, 심판 청구 3개월, 존속기간, PCT 30개월 안팎) — 변리사 검토 필요 ③ 솔투 인증 안내(이노비즈·메인비즈 업력 3년·유효 3년, 벤처기업확인 유형)와 연구소 요건 최신 기준 ④ 72건 실적은 "미래연 그룹이 수행한 실적"으로 두 사이트에 함께 표기 — 귀속 법인 확정 ⑤ 꿈키세 후원금 사용처·신청 방법·기부금영수증 안내, 계좌번호 ⑥ 특허·솔투의 설립연도·연혁
+- [ ] 꿈키세의 쓰지 않는 AI 생성 사진 5장(`public/v7/dream/{hero-stage,prog-drama,prog-garden,prog-music,prog-musical}.jpg`) 삭제 여부 결정 — 화면에서는 모두 빠졌고 파일만 남아 있음
 - [x] (사)꿈을 키우는 세상 독립 사이트 `/v7/dream`(KR/EN 4페이지) 제작 → 제미나이 재디자인 → 처음 버전 기반 혼합본 + 히어로 재구성·기존 사진자료 탑재 (2026-12-14, 커밋·push 완료 — 첫 배포는 연락처 점검에 걸려 실패, 수정본 커밋·push 완료)
-- [ ] 꿈키세: 클라이언트 확인 필요 — ① 최신 활동 사진 — 현재 `public/v7/dream/*.jpg` 5장은 **AI 생성 자리 표시 이미지**(대표 프로그램·하위 페이지 머리에 남아 있음), `public/v7/dream/archive/*.jpg` 10장은 기존 사이트 사진자료 원본(2013~2016, 가로 820px 이하) → 게시 동의 확인과 최신 고해상도 사진 교체 필요 ⑦ 후원 계좌번호(제미나이가 넣은 IBK 계좌는 출처 미확인이라 뺌) ② 임원·자문위원 최신 명단 ③ 2018년 이후 활동·연혁(기존 사이트는 2017년에서 멈춤) ④ 기부금 명세서 PDF 원문 ⑤ 영문 법인명(현재 "Growing Dreams Association" 가칭) ⑥ 인스타그램·카카오 채널 주소
+- [ ] 꿈키세: 클라이언트 확인 필요 — ① 최신 활동 사진 — (AI 생성 이미지는 2026-12-21 화면에서 모두 뺌) `public/v7/dream/archive/*.jpg` 10장은 기존 사이트 사진자료 원본(2013~2016, 가로 820px 이하) → 게시 동의 확인과 최신 고해상도 사진 교체 필요 ⑦ 후원 계좌번호(제미나이가 넣은 IBK 계좌는 출처 미확인이라 뺌) ② 임원·자문위원 최신 명단 ③ 2018년 이후 활동·연혁(기존 사이트는 2017년에서 멈춤) ④ 기부금 명세서 PDF 원문 ⑤ 영문 법인명(현재 "Growing Dreams Association" 가칭) ⑥ 인스타그램·카카오 채널 주소
 - [x] 특허법률사무소 독립 사이트 `/v7/ip` KR/EN 5페이지 제작 (2026-12-15, 독자 디자인 "Bright Idea Lab"으로 재구성, 커밋·push 완료)
 - [ ] 특허: 클라이언트 미팅에서 확인할 것 — ① (2026-12-21 해결 — 구성원 목록은 싣지 않기로 함) ② 사무소·법인 설립연도와 연혁 ③ 72건 실적이 어느 법인(특허사무소/솔투/그룹 공동) 것인지 ④ 공개 가능한 대표 사례 3건(고객 동의·사진) ⑤ 영문 법인명(현재 "Mireyun International Patent & Law Firm" 가칭) ⑥ 로고 원본(SVG/AI — 현재 임시 SVG 마크 `IpMark`) ⑦ 대표 변리사·사무소 사진 ⑧ 개인정보 처리방침 원문 ⑨ 카카오톡 채널·WhatsApp·LINE 주소
 - [x] `/v7/biz`(솔투미래연) 독립 사이트 KR/EN 6페이지 제작 (2026-12-21, 커밋·push 완료)
@@ -183,6 +201,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-21 (Claude Code — V7 그룹·계열사 3곳 메뉴와 콘텐츠 전면 정리)
+- **요청**: 산하 사이트가 AI 티가 난다. 솔투는 메뉴가 실제 기업 메뉴가 아니라 정보 나열 같다. 모든 홈페이지를 정밀 조사해 메뉴부터 콘텐츠까지 과감히 고칠 것.
+- **진단**: 메뉴 이름이 '회사가 하는 일'이 아니라 '페이지 안 도표 제목'이었음 / 제목이 거의 구호·질문형 / 고르기·눌러보기 위젯이 연달아 나옴 / 실적·FAQ·후원처럼 있어야 할 페이지가 없음 / 꿈키세에 AI 생성 사진 / 그룹 소식 3건이 지어낸 소식. 비교한 실제 사이트: 인텔렉추얼디스커버리, 리앤목특허법인, 한국문화예술교육진흥원.
+- **솔투 `/v7/biz`**: 메뉴 6개로 재편(회사소개 · IP금융 · 기술거래·사업화 · 기업인증·연구소 · 수행실적 · 고객지원). 서비스마다 '대상 · 지원 내용 · 진행 방식'을 적은 `ServiceBlock`, 수행실적 페이지·FAQ·컨설팅 절차 신설. 삭제: `NeedFinder`, `Notes`, `StampCard`(우리가 만든 부품, 참조 없음 확인).
+- **특허 `/v7/ip`**: 메뉴 4개(사무소 소개 · 업무 분야 · 수행 실적 · 상담 안내). 업무 분야를 특허·실용신안 / 상표·디자인 / 해외출원 / 심판·분쟁 / 선행기술조사·특허맵 / 포트폴리오 관리 / 대학·연구기관으로 나누고 FAQ 신설. 푸터 사이트맵 정렬.
+- **꿈키세 `/v7/dream`**: 메뉴 4개(법인소개 · 주요사업 · 알림마당 · 후원·참여). 법인개요 표, 공연 이력·문화예술교육 이력 표, 후원·참여 페이지(후원 안내 · 프로그램 참여 · 기업·기관 협력 · 기부금 공시 · 문의) 신설. AI 생성 사진을 모두 빼고 `archive/`의 실제 활동 사진만 사용. 이름 띠(마퀴)·"개설 예정" 채널 삭제.
+- **그룹 `/v7`**: 메뉴 계열사 · 그룹 소개 · 사업 체계 · 고객별 서비스 · 소식·자료 · 문의. 추상적인 강점 3칸(융합 설계·원스톱 연결·지속적 동행) → 고객별 서비스 3칸(중소·벤처기업 / 대학·연구기관 / 학교·복지기관, 해당 페이지로 연결). 지어낸 소식 3건 → 꿈키세 기부금 명세서 공개 2건(2026-04-29, 2025-05-08)과 날짜 없는 자료 안내 2건. 영문 소제목·제목 끝 마침표·순환 화살표·"연계 예정" 채널 목록 삭제. 산업통상부 영문명을 현행 명칭으로 수정. 계열사로 가는 링크를 새 메뉴 앵커에 맞춤.
+- **점검 중 고친 것**: 특허 사전진단 → 같은 페이지 신청서 첨부 안 됨(이벤트로 전달), 꿈키세 후원 페이지 390px 가로 넘침(이메일 칸), 영문 솔투 메가메뉴 글자 붙음(1280px), 꿈키세 사진 모자이크·조직도 겹침, 어두운 푸터 위 와인색 글자 대비.
+- **검증**: `tsc` 0건, `npm run build` 통과, `eslint`는 기존 2건(`IntroPreloader.tsx`, `Hero.tsx`의 effect 내 setState)만. 실제 빌드(`:3101`)에서 KR/EN 36페이지 × 1440·1280·768·375 = 144화면 가로 넘침 0·콘솔 오류 0, 내부 링크·앵커 3,542개 끊김 0(다른 사업 사이트로 가는 링크는 모두 새 탭), 움직임을 켠 KR 18페이지에서 숨은 채 남는 내용 0, 진단 → 신청서 첨부(특허·솔투) 확인. `deploy-draft.mjs`(스크래치 출력) "연락처 마스킹 점검 통과" 후 일반 빌드로 되돌림. 실제 휴대폰과 메일 발송은 시험하지 않음.
+- **다음 에이전트 참고사항**: 사용자 요청으로 `origin/drafts-unified`에 커밋·push함(GitHub Pages 자동 배포). dev 서버는 셸로 고친 파일을 일부 놓쳐 옛 문구가 남을 수 있음(하이드레이션 오류로 보임) → dev 재시작이나 실제 빌드로 확인할 것. 헤드리스 크롬에서 움직임을 점검할 땐 창마다 탭 하나만 열 것(뒤쪽 탭은 rAF가 멈춤).
 
 ### 2026-12-21 (Claude Code — ㈜솔투미래연 독립 사이트 `/v7/biz` 제작 + 특허 사이트 구성원 목록 삭제)
 - **요청**: ① 특허법률사무소 소개의 변리사 리스트 삭제(클라이언트 요청) ② 초린님 솔투 시안(v7-biz)을 참고해 우리 사이트에 자연스럽게 녹인 두 번째 솔투 시안(다음 날 미팅용).
