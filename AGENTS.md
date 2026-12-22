@@ -137,7 +137,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-21 저녁 — V7 그룹·계열사 3곳 메뉴와 콘텐츠를 실제 기업 홈페이지 방식으로 전면 정리, 빌드·화면·링크·Pages 점검 완료, **커밋·push 완료**)
+### 현재 상태 (2026-12-22 — V7 전체 푸터에 공식 인스타그램 링크 연결, **커밋·push 완료**)
+- 그룹 공식 인스타그램 `https://www.instagram.com/mireyun.official/`을 `src/drafts/v7/content/channels.ts`(`INSTAGRAM_URL`) 한 곳에 두고, 그룹 `/v7` 푸터 "공식 채널"과 특허·솔투·꿈키세 푸터 하단 줄에 새 탭 링크로 연결. 주소를 바꿀 땐 이 파일만 고치면 됨.
+
+### 이전 상태 (2026-12-21 저녁 — V7 그룹·계열사 3곳 메뉴와 콘텐츠를 실제 기업 홈페이지 방식으로 전면 정리, 빌드·화면·링크·Pages 점검 완료, **커밋·push 완료**)
 - "AI 티가 난다, 메뉴가 정보 나열 같다"는 사용자 피드백으로 `/v7`, `/v7/ip`, `/v7/biz`, `/v7/dream`(KR/EN 36페이지)의 메뉴·제목·본문을 다시 썼다. 디자인 콘셉트와 대표 인터랙션(붓획·자금 계단·꿈의 원·업무 카드·사전진단)은 유지. 원칙은 3-3.
 - 새 페이지: 솔투 **수행실적** `/v7/biz/results`, 꿈키세 **후원·참여** `/v7/dream/support`.
 - 특허 상담 페이지에서 사전진단을 마치고 같은 페이지의 신청서로 갈 때 결과가 첨부되지 않던 문제를 고침(`DIAG_EVENT`).
@@ -201,6 +204,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-22 (Claude Code — V7 전체에 공식 인스타그램 링크 연결)
+- **요청**: v7 페이지 전체에 인스타그램 `https://www.instagram.com/mireyun.official/` 하이퍼링크, 바로 push(회의 직전).
+- **변경**: 신규 `src/drafts/v7/content/channels.ts`(`INSTAGRAM_URL`). 그룹 `components/sections/Footer.tsx` — 공식 채널 목록 맨 앞에 "Instagram" 고정(이제 공식 채널 칸이 항상 보임, 계열사별 `sns[].href`는 그대로 뒤에 붙음). `ip`·`biz`·`dream`의 `components/Footer.tsx` — 저작권 줄 오른쪽 "맨 위로" 옆에 "Instagram ↗" 링크. 모두 `target="_blank" rel="noopener noreferrer"`.
+- **검증**: `tsc`·변경 파일 `eslint` 0건, `npm run build` 통과. 빌드된 v7 HTML 36개(그룹·특허·솔투·꿈키세 KR/EN) 모두에 링크 있음을 확인. 브라우저 화면으로는 보지 않음(푸터 하단 줄에 링크 하나 추가한 수준).
+- **다음 에이전트 참고사항**: `businesses.ts`의 계열사별 Instagram 항목(`href: null`)은 그대로 둠 — 계열사별 계정이 따로 생기면 거기 넣으면 그룹 푸터에 "특허 Instagram" 식으로 추가됨. 산하 사이트 푸터에는 그룹 계정만 연결함.
 
 ### 2026-12-21 (Claude Code — V7 그룹·계열사 3곳 메뉴와 콘텐츠 전면 정리)
 - **요청**: 산하 사이트가 AI 티가 난다. 솔투는 메뉴가 실제 기업 메뉴가 아니라 정보 나열 같다. 모든 홈페이지를 정밀 조사해 메뉴부터 콘텐츠까지 과감히 고칠 것.
