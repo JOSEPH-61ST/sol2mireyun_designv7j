@@ -128,7 +128,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 라우트: `/v7/biz`(홈) · `/v7/biz/{about,finance,technology,growth,results,contact}` + 영문 `/v7/en/biz/**`
   - 메뉴: 회사소개 · IP금융 · 기술거래·사업화 · 기업인증·연구소 · 수행실적 · 고객지원 (`content/company.ts` `nav`)
   - 콘텐츠: `content/{company,home,funding,technology,growth,records,service,diagnosis}.ts`(실적 `records.ts`, 상담 절차·FAQ `service.ts`), 언어·경로: `i18n.ts`(`bizHref()`, 중국어·일본어 `planned`)
-  - 핵심 컴포넌트: `StrokeField`(붓결 캔버스), `ServiceBlock`(서비스 소개 한 단), `BusinessAreas`(홈 사업 분야 목록), `RecordTable`(실적 표), `Faq`, `FundingStairs`(자금 계단), `MatchField`(기술 ↔ 수요 기업), `Road`(5단계 획), `Diagnosis`(6문항 사전진단 → `ContactForm`에 첨부 + 상담 분야 자동 선택), `SmkSheet`, `TaxTimeline`, `Checklist`
+  - 핵심 컴포넌트: `StrokeField`(붓결 캔버스), `ServiceBlock`(서비스 소개 한 단), `BusinessAreas`(홈 사업 분야 목록), `RecordTable`(실적 표), `PatentGuide`(특허 보유 현황별 자금 안내), `Faq`, `FundingStairs`(자금 계단), `MatchField`(기술 ↔ 수요 기업), `Road`(5단계 획), `Diagnosis`(6문항 사전진단 → `ContactForm`에 첨부 + 상담 분야 자동 선택), `SmkSheet`, `TaxTimeline`, `Checklist`
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
 - `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`, `v7`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
@@ -137,7 +137,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-22 — V7 전체 푸터에 공식 인스타그램 링크 연결, **커밋·push 완료**)
+### 현재 상태 (2026-12-26 — 솔투 IP금융 페이지에 특허 보유 현황별 자금 안내 추가, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
+- `/v7/biz/finance`·`/v7/en/biz/finance`의 "기술이전 연계자금"과 "자금 유형 비교" 사이에 `#patent-status` 섹션(등록 특허 보유 / 특허 출원 중 / 출원·등록 특허 없음 세 칸: 검토할 자금 · 먼저 할 일 또는 권리 확보 방법)을 넣음. 홈·고객지원 FAQ "특허가 있으면 바로 자금을 신청할 수 있나요?"의 링크도 이 섹션으로 바꿈. 메뉴에는 올리지 않음(3-3 메뉴 원칙).
+
+### 이전 상태 (2026-12-22 — V7 전체 푸터에 공식 인스타그램 링크 연결, **커밋·push 완료**)
 - 그룹 공식 인스타그램 `https://www.instagram.com/mireyun.official/`을 `src/drafts/v7/content/channels.ts`(`INSTAGRAM_URL`) 한 곳에 두고, 그룹 `/v7` 푸터 "공식 채널"과 특허·솔투·꿈키세 푸터 하단 줄에 새 탭 링크로 연결. 주소를 바꿀 땐 이 파일만 고치면 됨.
 
 ### 이전 상태 (2026-12-21 저녁 — V7 그룹·계열사 3곳 메뉴와 콘텐츠를 실제 기업 홈페이지 방식으로 전면 정리, 빌드·화면·링크·Pages 점검 완료, **커밋·push 완료**)
@@ -178,6 +181,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 아벵님 판단: **아벵 V6가 더 나아 보이며, V6를 유지한 채 "심플함"을 조금 더 추구**하는 방향으로 개선. V6-1은 심플함의 기준점으로만 참고.
 
 ### 우선순위 TODO
+- [ ] **2026-12-26 레퍼런스 자료 검토에서 나온 확인·보완 후보** (② 완료, 나머지 결정 대기): ① 최신 사무소 주소 확인(클라이언트) — 전달받은 자료와 현재 시안의 주소가 다름 ② (2026-12-26 완료) 특허 보유 현황별 자금 안내를 `/v7/biz/finance#patent-status`에 추가 — 새로 다듬은 문구라 클라이언트·변리사 확인 필요 ③ Sol2 이름 뜻(Sol=태양, 2=그림자) 설명을 소개에 넣을지 — V7에는 슬로건만 있고 이름 풀이가 없음 ④ 공개 가능한 대표 사례 3건 요청(기존 항목과 같음)
 - [x] 아벵 V6 그룹 페이지 심플화 개선 1~4 적용 (2026-12-08)
 - [x] 아벵 V7(`Pure Editorial`) 전면 신규 리디자인 제작 — Pexels 신규 조화 실사 3종(`public/v7/biz-{ip,biz,dream}.jpg`), `hero-bg.webm` 연동, AI 색감·박스 버튼 전면 제거 및 순백 아크로매틱 5섹션 + 화이트 스플릿 스텁 완성 (2026-12-08)
 - [x] V6 심플화(`4d2f371`)·V7(`1ac7696`) 커밋 및 `origin/drafts-unified` push 완료 (2026-12-08, Antigravity)
@@ -204,6 +208,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-26 (Claude Code — 솔투 IP금융 페이지에 특허 보유 현황별 자금 안내 추가)
+- **요청**: 레퍼런스 자료 검토에서 나온 후보 중 등록·출원·미보유별 자금 안내를 솔투 IP금융 페이지에 넣기.
+- **변경**: 신규 `src/drafts/v7/biz/components/PatentGuide.tsx`, `content/funding.ts`에 `patentGuide`(KR/EN) 추가, `pages/FinancePage.tsx`에 배치, `content/home.ts` FAQ 첫 항목 `hash`를 `patent-status`로 변경. CSS 변경 없음.
+- **문구 근거**: 기존 사이트 "IP Financing"(등록/출원/없음 구분, 권리 확보 방법 3가지)과 `funding.ts`·`diagnosis.ts`의 기존 설명. 기존 사이트의 별점(★5·★3)은 승인 가능성처럼 읽혀 쓰지 않음. 출원 중 IP담보가 "등록 후 검토"인 이유는 특허법 제37조 제2항(특허를 받을 수 있는 권리는 질권의 목적이 될 수 없음).
+- **검증**: `tsc`·`eslint`(biz) 0건, `npm run build` 통과. 헤드리스 크롬으로 KR/EN × 1440·1280·1024·768·375에서 가로 넘침 0·콘솔 오류 0, 섹션 안 링크 13개씩 끊김 0, FAQ·앵커로 바로 들어왔을 때와 끝까지 스크롤했을 때 숨은 내용 0. `deploy-draft.mjs`(스크래치 출력) "연락처 마스킹 점검 통과"·noindex 확인 후 일반 빌드로 되돌림. 실제 휴대폰 확인은 하지 않음.
+- **다음 에이전트 참고사항**: 사용자 요청으로 `origin/drafts-unified`에 커밋·push함(GitHub Pages 자동 배포). 자금 이름은 `financeServices`·`transfer`에서 가져오므로 서비스 이름을 바꾸면 이 섹션도 함께 바뀜.
+
+### 2026-12-26 (Claude Code — 브랜딩 레퍼런스 자료 검토, 코드 변경 없음)
+- **요청**: 전달받은 브랜딩 레퍼런스 자료(9건)에서 V7에 참고할 점 확인.
+- **반영 후보**: 특허 보유 현황별 자금 안내(→ 위 항목에서 반영), Sol2 이름 뜻 설명, 대표 사례, 주소 확인. `## 6` TODO 참고.
+- **반영하지 않는 것**: 그룹 단일 팔레트(법인별 색 요구 유지), 9단계 로드맵(이미 그룹 6단계·솔투 5단계가 있음).
 
 ### 2026-12-22 (Claude Code — V7 전체에 공식 인스타그램 링크 연결)
 - **요청**: v7 페이지 전체에 인스타그램 `https://www.instagram.com/mireyun.official/` 하이퍼링크, 바로 push(회의 직전).
