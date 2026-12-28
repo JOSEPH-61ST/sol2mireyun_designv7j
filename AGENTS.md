@@ -111,10 +111,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 라우트: `/v5`, `/v5/ip`, `/v5/biz`, `/v5/dream` 및 영문 `/v5/en`, `/v5/en/ip`, `/v5/en/biz`, `/v5/en/dream`
 - `src/app/(v6)/`, `src/drafts/v6/` — **v6 Architectural Gateway**: 6대 그룹사(기흥·한화·코오롱·LVMH·Kering·Virgin) 분석 기반 고명도 화이트·웜스톤·0px 샤프 아키텍처 순수 그룹 게이트웨이
   - 라우트: `/v6`, `/v6/en` (그룹 메인 집중 구현) + `/v6/ip`, `/v6/biz`, `/v6/dream`, `/v6/en/ip`, `/v6/en/biz`, `/v6/en/dream` (독립 서브도메인 연결 안내 스텁)
-- `src/app/(v7)/`, `src/drafts/v7/`, `public/v7/` — **v7 Sovereign Group**: 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings) × 클라이언트 지정 3대 레퍼런스(기흥·한화·특허법인 BLT) 통합 시안. AI 장식(`+ [03]`·파스텔 SaaS 카드·과한 라운드)을 완전 배제하고, 순백(`#FFFFFF`)·오프화이트(`#F7F6F3`)·딥 차콜(`#101419`) 캔버스 위에 3개 독립 법인(특허법률사무소·주식회사·사단법인) 시그니처 딥톤(`#12543F`/`#0D4A7A`/`#862642`), AE 프리로더·`SplitText`·롤링 텍스트, 100dvh 풀블리드 WebM Hero + 3법인 퀵 엔트리 바, Richemont×Investor AB 0px 직각 1px 3단 법인 그리드 + BLT 원형 화살표(`↗`), 매트 다크 밑줄형 3탭 비전으로 구성
+- `src/app/(v7)/`, `src/drafts/v7/`, `public/v7/` — **v7 Sovereign Group**: 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings) × 클라이언트 지정 3대 레퍼런스(기흥·한화·특허법인 BLT) 통합 시안. AI 장식(`+ [03]`·파스텔 SaaS 카드·과한 라운드)을 완전 배제하고, 순백(`#FFFFFF`)·오프화이트(`#F7F6F3`)·딥 차콜(`#101419`) 캔버스 위에 3개 독립 법인(특허법률사무소·주식회사·사단법인) 시그니처 딥톤(`#12543F`/`#0D4A7A`/`#862642`), AE 프리로더·`SplitText`·롤링 텍스트, 100dvh 풀블리드 WebM Hero + 법인 색 입구 3개, 사진과 업무별 바로가기가 있는 법인 카드로 구성
   - 라우트: `/v7`, `/v7/en` + `/v7/{ip,biz,dream}`, `/v7/en/{ip,biz,dream}`
-  - 산하 세 사이트(`/v7/ip`·`/v7/biz`·`/v7/dream`)는 모두 아래의 독립 라우트 그룹이 담당한다(예전 공용 상세 페이지 `BusinessDetailPage.tsx`는 2026-12-21 삭제, `content/details.ts`는 자료로 유지). 메인 섹션 순서: `Hero` → `Businesses`(#businesses 계열사) → `KineticStatement`(#philosophy 그룹 소개) → `Process`(#process 사업 체계) → `Values`(#values 고객별 서비스 + 기관 지정·협력) → `News`(#news 소식·자료) → `Footer`(#contact 그룹 문의)
-  - `content/businesses.ts`의 `entityHighlights`·`content/group.ts`의 `valuesContent.customers`·`content/news.ts`의 `path`는 계열사 사이트의 섹션 id로 바로 연결한다 → **계열사 메뉴의 hash를 바꾸면 이 세 곳도 함께 고칠 것.** 공식 채널은 `businesses[].sns[].href`에 주소를 넣으면 푸터에 나타난다.
+  - 산하 세 사이트(`/v7/ip`·`/v7/biz`·`/v7/dream`)는 모두 아래의 독립 라우트 그룹이 담당한다(예전 공용 상세 페이지 `BusinessDetailPage.tsx`는 2026-12-21 삭제, `content/details.ts`는 자료로 유지). 메인 섹션 순서: `Hero` → `Businesses`(#businesses 계열사) → `KineticStatement`(#philosophy 그룹 소개) → `Process`(#process 사업 체계) → `Values`(#values 고객별 서비스 + 기관 지정·협력) → `Footer`(#contact 그룹 문의). 소식·자료 섹션은 2026-12-28 클라이언트 요청으로 삭제
+  - `content/businesses.ts`의 `entityHighlights`·`content/group.ts`의 `valuesContent.customers`·`processContent.steps[].links`의 `path`는 계열사 사이트의 섹션 id로 바로 연결한다 → **계열사 메뉴의 hash를 바꾸면 이 세 곳도 함께 고칠 것.** 공식 채널은 `businesses[].sns[].href`에 주소를 넣으면 푸터에 나타난다.
 - `src/app/(dream)/`, `src/drafts/v7/dream/` — **(사)꿈을 키우는 세상 독립 사이트** (2026-12-14, V7 산하). 그룹 V7과 **루트 레이아웃·CSS(`dream.css`, `dr-` 접두어)·메뉴가 완전히 분리**된 5페이지 사이트
   - 라우트: `/v7/dream`(홈) · `/v7/dream/{about,programs,news,support}` + 영문 `/v7/en/dream/**`
   - 메뉴: 법인소개 · 주요사업 · 알림마당 · 후원·참여 (`content/org.ts` `nav`)
@@ -137,7 +137,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-26 — 솔투 IP금융 페이지에 특허 보유 현황별 자금 안내 추가, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
+### 현재 상태 (2026-12-29 — 12월 회의 요청 4가지 + 랜딩에서 세부 페이지로 들어가는 입구 강화, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
+- `/v7`(KR/EN): ① 헤더·푸터 로고를 지구본 아치형 "MIREYUN GROUP"으로 교체 ② 소식·자료 섹션과 메뉴 삭제 ③ 기술사업화 업무 단계를 연결된 원 6개 도식으로 교체(같은 날 사용자 피드백으로 상담 버튼 중심으로 다시 디자인) ④ 새 주소·팩스 적용(공용 `contact`라 모든 시안과 계열사 사이트에 함께 반영).
+- **세부 페이지 입구 강화(2026-12-29)**: 첫 화면·계열사·업무 단계·고객별 서비스·푸터·메뉴의 계열사 링크를 "법인 색 판 + 흰색 버튼" 하나로 통일. 자세한 내용은 7번 로그.
+- **클라이언트 답변(2026-12-29)**: 로고 원본이 없어 지금 만든 "MIREYUN GROUP" 로고를 써도 됨 / 업무 단계는 두 법인(특허·솔투)만 / 회의 수정사항 PDF는 **최종본이 아님**(추가 수정이 올 수 있음) / PDF의 "그 의견에 동의합니다"가 가리킨 원래 회의 의견은 "랜딩에서 세부 페이지로 들어가는 부분이 약하다, 반드시 개선".
+- PDF의 나머지 AI 의견(고객별 서비스 이동, 질문형 제목, 새 구호)은 **사용자 지시로 적용하지 않음**.
+
+### 이전 상태 (2026-12-26 — 솔투 IP금융 페이지에 특허 보유 현황별 자금 안내 추가, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
 - `/v7/biz/finance`·`/v7/en/biz/finance`의 "기술이전 연계자금"과 "자금 유형 비교" 사이에 `#patent-status` 섹션(등록 특허 보유 / 특허 출원 중 / 출원·등록 특허 없음 세 칸: 검토할 자금 · 먼저 할 일 또는 권리 확보 방법)을 넣음. 홈·고객지원 FAQ "특허가 있으면 바로 자금을 신청할 수 있나요?"의 링크도 이 섹션으로 바꿈. 메뉴에는 올리지 않음(3-3 메뉴 원칙).
 
 ### 이전 상태 (2026-12-22 — V7 전체 푸터에 공식 인스타그램 링크 연결, **커밋·push 완료**)
@@ -181,6 +187,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 아벵님 판단: **아벵 V6가 더 나아 보이며, V6를 유지한 채 "심플함"을 조금 더 추구**하는 방향으로 개선. V6-1은 심플함의 기준점으로만 참고.
 
 ### 우선순위 TODO
+- [x] 랜딩에서 세부 페이지로 들어가는 입구 강화 (2026-12-29, 커밋·push 완료)
+- [ ] 회의 수정사항 최종본을 받으면 지금 적용한 내용과 비교 (받은 PDF는 최종이 아님)
+- [x] 12월 회의 수정사항(초린님 PDF, 바탕화면 `미래연 회의 수정사항202612.pdf`) 중 클라이언트 요청 4가지 적용 (2026-12-28, 2026-12-29 커밋·push 완료). AI 의견은 적용하지 않기로 함.
+- [ ] **회의 수정사항 확인 요청(초린님·클라이언트)**: ① (2026-12-29 해결 — 원본 없음, 만든 로고 사용 승인) ② 새 주소·팩스 최종 확인(PDF에 "인거같습니다"로 적혀 있음)과 영문 건물명 ③ 꿈키세도 같은 주소로 옮겼는지, 전화·팩스는 그대로인지 ④ 업무 단계별 담당 법인 · 주요 업무 · 상담 버튼 문구가 맞는지
+- [ ] **2026-12-28 `sol2mireyun.com`에 솔투 사이트(`/v7/biz`) 연결 — 클라이언트 답변 대기**: ① 첫 화면 교체인지 `biz.sol2mireyun.com` 추가인지 ② 정부지원 공고의 홈페이지 요건·제출 마감일 ③ Vercel 관리자(팀 초대 또는 DNS 값 입력) ④ 사업자 정보·개인정보처리방침·문구 승인. 답을 받으면 솔투만 분리한 정식 빌드(루트 경로, 시안 전환 버튼·noindex·연락처 마스킹 해제, 그룹·형제 사이트 링크 정리, robots·sitemap·canonical, 문의 메일 환경변수)를 준비한다. 현황은 7번 로그 2026-12-28 참고.
 - [ ] **2026-12-26 레퍼런스 자료 검토에서 나온 확인·보완 후보** (② 완료, 나머지 결정 대기): ① 최신 사무소 주소 확인(클라이언트) — 전달받은 자료와 현재 시안의 주소가 다름 ② (2026-12-26 완료) 특허 보유 현황별 자금 안내를 `/v7/biz/finance#patent-status`에 추가 — 새로 다듬은 문구라 클라이언트·변리사 확인 필요 ③ Sol2 이름 뜻(Sol=태양, 2=그림자) 설명을 소개에 넣을지 — V7에는 슬로건만 있고 이름 풀이가 없음 ④ 공개 가능한 대표 사례 3건 요청(기존 항목과 같음)
 - [x] 아벵 V6 그룹 페이지 심플화 개선 1~4 적용 (2026-12-08)
 - [x] 아벵 V7(`Pure Editorial`) 전면 신규 리디자인 제작 — Pexels 신규 조화 실사 3종(`public/v7/biz-{ip,biz,dream}.jpg`), `hero-bg.webm` 연동, AI 색감·박스 버튼 전면 제거 및 순백 아크로매틱 5섹션 + 화이트 스플릿 스텁 완성 (2026-12-08)
@@ -208,6 +219,46 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-29 (Claude Code — 랜딩에서 세부 페이지로 들어가는 입구 강화)
+- **요청(회의 의견)**: 랜딩에서 세부 페이지로 들어가는 부분이 약하게 디자인돼 있음, 반드시 개선.
+- **진단**: 계열사로 가는 링크가 거의 "얇은 글씨 + 작은 화살표"였음. 첫 화면의 큰 버튼은 아래로 스크롤만 시켰고, 계열사 섹션의 업무 링크는 PC에서 마우스를 올려야 보였음.
+- **공통 버튼** (`v7.css` components 레이어, 화살표는 `components/EnterArrow.tsx`): `.v7-enter`(색 판 위 흰색 버튼) · `.v7-door`(법인 색 판 링크, `-solid`는 판 자체가 버튼) · `.v7-enter-row`(업무 한 줄). 법인 색은 `--accent-color`로 넘긴다. 올리면 모두 검정(업무 줄은 흰색)으로 바뀐다. 계열사로 가는 링크는 앞으로도 이 셋만 쓸 것.
+- **첫 화면** `Hero.tsx`: 아래 얇은 띠 → 법인 색 입구 3개(768px 이상 가로, 그보다 좁으면 세로 줄). "계열사 보기" 버튼 삭제, 영상 멈춤은 작은 원형 버튼. 낮은 휴대폰 화면(KR 630px·EN 760px 이하)에서는 소개 문장을 숨겨 입구 3개가 첫 화면에 다 보이게 함.
+- **계열사** `Businesses.tsx`: 사진 → 이름·한 줄 → 큰 "홈페이지 바로가기" → 업무별 바로가기 줄(항상 보임). 카드의 빈 곳을 눌러도 홈페이지로 간다. 세 카드의 높이는 subgrid로 맞춤. 올리면 넓어지던 `.v7-ent`는 삭제.
+- **그 밖**: 고객별 서비스 카드 링크, 업무 단계 아래 링크 2개, 푸터 계열사 링크, 헤더 "계열사 홈페이지" 버튼(채움), 계열사 서랍, 모바일 메뉴(계열사를 맨 위로)를 같은 모양으로 교체. 업무 단계 아래 링크는 이름과 달리 계열사 첫 화면으로 가던 것을 `/ip/practice`·`/biz/technology`로 고치고 솔투 쪽 이름을 "솔투미래연 기술거래·사업화"로 바꿈. 서랍의 가칭 주소(`ip.mireyun.com` 등)는 뺌.
+- **데이터**: `navContent.openSite`가 "홈페이지 바로가기" 문구를 맡고 `heroContent.cta`·`businessesSectionContent.openSiteShort/newTabHint`는 삭제. `detailLinks[]`에 `path` 추가.
+- **검증**: `tsc` 0건, `eslint` 기존 2건만, 빌드 통과. 헤드리스 크롬으로 KR 1920·1440·1366×640·768·640·375, EN 1280·1024·375에서 가로 넘침 0·콘솔 오류 0. 계열사 카드의 사진·이름·버튼·업무 줄이 각각 맞는 주소로 눌리는지 확인. V7 36페이지 내부 링크 끊김 0, 계열사로 가는 링크 KR/EN 42개씩 모두 새 탭. `deploy-draft.mjs`(스크래치 출력) "연락처 마스킹 점검 통과" 후 일반 빌드로 되돌림. 실제 휴대폰 확인은 하지 않음.
+- **다음 에이전트 참고사항**: 사용자 요청으로 아래 2026-12-28 작업과 함께 `origin/drafts-unified`에 커밋·push함(GitHub Pages 자동 배포).
+
+### 2026-12-28 (Claude Code — 업무 단계 도식을 상담 버튼 중심으로 다시 디자인)
+- **피드백**: 1차안(옅은 원 6개 + 위아래 회사 줄 + 같은 크기 버튼 7개)이 별로임 → 보자마자 이해되고 CTA가 분명하게.
+- **구성** (`sections/Process.tsx`의 `StageChain`·`OwnerPanel`·`Stems`): 담당 법인 색으로 꽉 채운 원 6개를 굵은 선으로 잇고 원마다 법인 이름을 적음 → 고른 단계가 커지며 아래 법인 색 판으로 선이 이어짐 → 판 안에 담당 법인 · 상담 신청 버튼 하나(`/{ip,biz}/contact#form`, 새 탭) · "업무 내용 보기" · 주요 업무. 2단계는 원과 판을 반씩 나눠 두 법인 버튼을 하나씩 둠. 처음엔 1단계가 열려 있고 언제나 한 단계만 열린다.
+- **화면 폭**: 1024px 이상은 가로로 잇고 판 6개를 같은 자리에 겹쳐 높이가 변하지 않음. 그보다 좁으면 세로로 잇고 판이 고른 단계 바로 아래에 열리며, 위쪽 판이 접혀도 누른 원이 제자리에 있도록 스크롤을 보정함(`useLayoutEffect`, `.v7-chain`의 `overflow-anchor: none`과 짝).
+- **데이터**: `processContent.steps[].links[]` = `{ slug, works[], cta, path }`. 담당 법인·버튼 문구는 여기서만 고친다. 두 법인이 맡을 때 적은 순서가 왼쪽·오른쪽 순서다.
+- **검증**: 아래 항목과 같은 방법. KR 1920·1440·768·375, EN 1280·1024·375에서 단계를 눌러 보며 가로 넘침 0·콘솔 오류 0·누른 자리 밀림 0. `eslint` 기존 2건만, 빌드·Pages 연락처 점검 통과. 실제 휴대폰 확인은 하지 않음.
+- **다음 에이전트 참고사항**: (2026-12-29 커밋·push됨) 이 섹션에 버튼을 더 늘리지 말 것(한 화면에 상담 버튼 하나가 핵심).
+
+### 2026-12-28 (Claude Code — 12월 회의 수정사항 4가지 적용: 로고 · 소식 삭제 · 업무 단계 · 새 주소)
+- **요청**: 클라이언트 요청 4가지만 적용하고 AI 의견은 손대지 않기.
+- **로고**: 신규 `public/brand/mireyun-group.svg`(원색)·`mireyun-group-white.svg`(어두운 화면용). 지구본·아치·미래연·MIREYUN은 상위 폴더 `mireyunlogo.ai`의 벡터 그대로이고, "GROUP" 다섯 글자만 PDF 그림을 보고 그렸다. 원본을 받으면 두 파일만 바꾸면 된다. `Header.tsx`는 두 장을 겹쳐 전환한다. 로딩 화면·푸터 큰 글자·파비콘·다른 시안의 로고는 그대로 둠.
+- **소식 삭제**: `sections/News.tsx`·`content/news.ts` 삭제, `navContent`의 `news` 메뉴 삭제. 꿈키세 알림마당은 별개라 유지.
+- **업무 단계** (1차안 — 위 항목에서 다시 디자인함): `sections/Process.tsx`의 흐름도를 고리처럼 이어진 원 6개로 교체. 위 줄은 특허법률사무소, 아래 줄은 솔투미래연이고, 원에서 담당 법인 쪽으로 선이 이어져 해당 업무 페이지가 새 탭으로 열린다. 2단계는 두 법인 모두에 연결. 마우스를 올리면 그 단계만 남고 나머지는 흐려진다. 1280px 미만은 세로로 잇는다. 담당·링크는 `processContent.steps[].links`에서만 고친다. 스타일은 `v7.css`의 `.v7-chain*`.
+- **주소·팩스**: `src/content/site.ts` 한 곳에서 관리(영문 `addressEn` 추가, 가림값 포함). 흩어져 있던 영문 주소와 가림 문구를 없앴고 `(v2)·(v3)·(v4)/layout.tsx`의 검색엔진용 주소도 바꿈. 꿈키세는 주소만 새 주소이고 전화·팩스는 고유 번호 유지. `scripts/deploy-draft.mjs`의 `SENSITIVE`에 새 주소·팩스 패턴을 추가(예전 패턴 유지).
+- **검증**: `tsc` 0건, `eslint`는 기존 2건(`IntroPreloader.tsx`, `Hero.tsx`)만, `npm run build` 통과. 헤드리스 크롬으로 업무 단계를 KR 1920·1440·1024·768·375, EN 1280·375에서 확인(가로 넘침 0·콘솔 오류 0). V7 36페이지 내부 링크 끊김 0, 예전 주소·팩스 잔여 0. `deploy-draft.mjs`(스크래치 출력) "연락처 마스킹 점검 통과", 새 주소·팩스 유출 0 확인 후 일반 빌드로 되돌림. 실제 휴대폰 확인은 하지 않음.
+- **다음 에이전트 참고사항**: (2026-12-29 커밋·push됨) 시안 문구에 새 주소의 도로명·건물명을 직접 쓰면 배포 점검에서 멈추므로 항상 `contact`로 표시할 것.
+
+### 2026-12-28 (Claude Code — 12월 회의 수정사항 PDF 검토, 코드 변경 없음)
+- **로고**: 상위 폴더 `mireyunlogo.ai`·`명판로고.ai`(PDF 호환)에 같은 지구본 아치 로고의 벡터 원본이 있으나 아래 글자가 "GROUP"이 아니라 "International IP Law Firm / 국제특허법률사무소 미래연"이다. PDF 속 GROUP 버전은 251×136px로 작아 그대로 못 쓴다. `명판로고.ai`에는 솔투·꿈키세 로고 원본도 있다.
+- **주소 변경 시 고칠 곳**: `src/content/site.ts`(실값·마스킹값·지도 링크), 영문 주소 `biz/content/company.ts`·`ip/content/firm.ts`·`dream/content/org.ts`·`content/group.ts`, 마스킹 영문("Gangnam-gu") `biz`·`ip`·`dream`의 `Footer.tsx`와 그룹 `GroupContact.tsx`. **`scripts/deploy-draft.mjs`의 `SENSITIVE`에 새 주소·팩스 패턴을 먼저 추가할 것**(지금은 새 값이 새어 나가도 걸러지지 않음).
+- **소식·자료 삭제 시**: `GroupPage.tsx`의 `<News>`와 `content/group.ts` `navContent` KR/EN의 `news` 링크를 함께 뺀다. 꿈키세 알림마당은 별개라 유지.
+
+### 2026-12-28 (Claude Code — `sol2mireyun.com` 도메인·호스팅 현황 조사, 코드 변경 없음)
+- **요청**: 클라이언트가 정부지원 때문에 `/v7/biz`를 `https://sol2mireyun.com/`에 연결하길 원함. 필요한 요청 사항과 우리 할 일 정리.
+- **확인한 사실**: 도메인 등록기관은 후이즈(whois.co.kr, 만료 2031-07-08), 네임서버는 Vercel(`ns1/ns2.vercel-dns.com`), 사이트도 Vercel에서 응답. 메일 MX는 `aspmx.whoisworks.com`이라 네임서버를 옮기면 메일 설정도 옮겨야 함 → 네임서버는 그대로 두는 편이 안전. 현재 사이트는 그룹 전체를 소개하는 한 페이지이고 `/api/contact`가 있음. Vercel 계정 소유자는 모름.
+- **판단**: Vercel 프로젝트에 도메인을 연결하는 작업이며, GitHub Pages 주소로 단순 이동시키는 방식은 주소창에 github.io가 남고 연락처 마스킹·noindex·문의 발송 불가 상태라 부적합. GitHub Pages 사용자 도메인은 저장소 전체(시안 목록)가 루트에 떠서 부적합.
+- **오픈 전 빈 곳**: 솔투 사이트에 사업자등록번호·개인정보처리방침 표기가 없음.
+- **다음 에이전트 참고사항**: 이 문서만 수정했고 커밋하지 않음(`drafts-unified`에 push하면 시안 사이트가 자동 재배포됨).
 
 ### 2026-12-26 (Claude Code — 솔투 IP금융 페이지에 특허 보유 현황별 자금 안내 추가)
 - **요청**: 레퍼런스 자료 검토에서 나온 후보 중 등록·출원·미보유별 자금 안내를 솔투 IP금융 페이지에 넣기.

@@ -30,7 +30,7 @@ const site = `https://${user}.github.io${base}`;
 const KEEP = new Set([".git", ".nojekyll", "v1"]);
 
 /** 결과물 어디에도 나오면 안 되는 실제 연락처 */
-const SENSITIVE = [/558-?9027/, /558-?9095/, /025589027/, /mayjo/i, /956-6/, /한림빌딩/, /대치동/];
+const SENSITIVE = [/558-?9027/, /558-?9095/, /025589027/, /mayjo/i, /956-6/, /한림빌딩/, /대치동/, /461-?3778/, /서초대로/, /우영빌딩/, /S715/, /Seocho-daero/i, /Hanlim/i, /Teheran-ro/i];
 
 /* 1. 연락처를 가린 정적 빌드 → out/ */
 const r = spawnSync(process.execPath, [join(root, "scripts/build-pages.mjs"), "--base", base, "--site", site], { stdio: "inherit" });

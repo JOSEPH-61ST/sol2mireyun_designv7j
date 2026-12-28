@@ -1,4 +1,4 @@
-// 회사 기본 정보 — 모든 사실은 기존 사이트(sol2mireyun.com)에서 옮겨 왔다.
+// 회사 기본 정보 — 기존 사이트(sol2mireyun.com)에서 옮겨 왔다. 주소·팩스는 2026-12 회의에서 받은 새 값이다.
 
 export const site = {
   name: "미래연 그룹",
@@ -17,6 +17,7 @@ type Contact = {
   email: string;
   emailHref: string;
   address: string;
+  addressEn: string;
   mapHref: string | null;
   masked: boolean;
 };
@@ -30,21 +31,23 @@ export const contact: Contact =
     ? {
         phone: "02-558-****",
         phoneHref: "#contact",
-        fax: "02-558-****",
+        fax: "0504-461-****",
         email: "ma********@gmail.com",
         emailHref: "#contact",
-        address: "서울특별시 강남구 ○○동 ○○빌딩",
+        address: "서울특별시 서초구 ○○동 ○○빌딩",
+        addressEn: "Seocho-gu, Seoul, Korea",
         mapHref: null,
         masked: true,
       }
     : {
         phone: "02-558-9027",
         phoneHref: "tel:025589027",
-        fax: "02-558-9095",
+        fax: "0504-461-3778",
         email: "mayjo0510@gmail.com",
         emailHref: "mailto:mayjo0510@gmail.com",
-        address: "서울특별시 강남구 대치동 956-6 한림빌딩 3층",
-        mapHref: "https://map.naver.com/p/search/" + encodeURIComponent("서울특별시 강남구 대치동 956-6 한림빌딩"),
+        address: "(06626) 서울특별시 서초구 서초대로78길 50 (서초동, 우영빌딩) 7층 S715호",
+        addressEn: "7F S715, 50 Seocho-daero 78-gil, Seocho-gu, Seoul 06626, Korea",
+        mapHref: "https://map.naver.com/p/search/" + encodeURIComponent("서울특별시 서초구 서초대로78길 50"),
         masked: false,
       };
 

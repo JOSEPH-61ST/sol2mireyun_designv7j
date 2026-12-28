@@ -77,12 +77,13 @@ const jsonLd = {
     ? {}
     : {
         telephone: "+82-2-558-9027",
-        faxNumber: "+82-2-558-9095",
+        faxNumber: "+82-504-461-3778",
         email: contact.email,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "대치동 956-6 한림빌딩 3층",
-          addressLocality: "강남구",
+          streetAddress: "서초대로78길 50 (서초동, 우영빌딩) 7층 S715호",
+          addressLocality: "서초구",
+          postalCode: "06626",
           addressRegion: "서울특별시",
           addressCountry: "KR",
         },
