@@ -4,14 +4,14 @@ import "./v7.css";
 import SmoothScroll from "@/drafts/v7/components/SmoothScroll";
 import DraftSwitcher from "@/components/DraftSwitcher";
 import { asset, IS_DRAFT } from "@/lib/env";
-import { site } from "@/content/site";
+import { groupOrigin } from "@/lib/production-routing";
 
 const title = "미래연 그룹 | SOL2 MIREYUN GROUP";
 const description =
   "미래연 그룹 대표 홈페이지. 국제특허법률사무소 미래연, ㈜솔투미래연, 사단법인 꿈을 키우는 세상의 사업을 안내합니다.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),
+  metadataBase: new URL(IS_DRAFT && process.env.NEXT_PUBLIC_SITE_URL ? process.env.NEXT_PUBLIC_SITE_URL : groupOrigin()),
   title,
   description,
   applicationName: "미래연 그룹",

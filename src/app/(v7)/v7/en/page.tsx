@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IS_DRAFT } from "@/lib/env";
 import GroupPage from "@/drafts/v7/components/GroupPage";
 
 const title = "Mireyun Group | SOL2 MIREYUN GROUP";
@@ -9,15 +10,15 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: {
-    canonical: "/v7/en",
+    canonical: IS_DRAFT ? "/v7/en" : "/en",
     languages: {
-      ko: "/v7",
-      en: "/v7/en",
+      ko: IS_DRAFT ? "/v7" : "/",
+      en: IS_DRAFT ? "/v7/en" : "/en",
     },
   },
   openGraph: {
     locale: "en_US",
-    url: "/v7/en",
+    url: IS_DRAFT ? "/v7/en" : "/en",
     title,
     description,
   },

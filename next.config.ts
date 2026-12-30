@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { productionRedirects, productionRewrites } from "./src/lib/production-routing";
 
 // DEPLOY_TARGET=pages 일 때는 GitHub Pages용 정적 파일(out/)로 내보낸다.
 // 실행은 scripts/build-pages.mjs 가 담당한다. 평소 개발 · 정식 배포에는 영향 없음.
@@ -15,7 +16,10 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
         images: { unoptimized: true },
       }
-    : {}),
+    : process.env.NEXT_PUBLIC_DRAFT === "1" ? {} : {
+        redirects: productionRedirects,
+        rewrites: productionRewrites,
+      }),
   // 시안마다 루트 레이아웃이 따로 있어(/ · /v2 · /v3 · /v4) 전역 404는 global-not-found.tsx가 맡는다
   experimental: { globalNotFound: true },
   turbopack: {

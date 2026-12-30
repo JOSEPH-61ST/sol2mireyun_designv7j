@@ -137,6 +137,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
+### 정식 운영 준비 (2026-12-30 — 초린 별도 검토 브랜치)
+- 기준: `JOSEPH-61ST/sol2mireyun_designv7j`의 `drafts-unified` 커밋 `60a3218`. 원본 디자인·본문·구시안 소스는 유지한다.
+- 일반 배포: 그룹 V7을 기본 `/`와 `/en`에 연결하고, 솔투 두 도메인과 www는 각각 솔투 KR/EN으로 연결. V2~V6 페이지 URL은 홈으로 이동. 시안 전환 UI는 시안 빌드에서만 표시.
+- 그룹 도메인 개통 전 그룹 링크는 기존 Vercel 임시 주소로 이동한다. 추후 `GROUP_SITE_ORIGIN=https://mireyun.com` 변경·재배포 필요.
+- 다음 할 일: 별도 브랜치 검수 → 운영 브랜치 반영 여부 결정 → 후이즈 DNS 기존 레코드 보존 후 도메인 설정 및 HTTPS 확인. 상담 메일과 실제 PC·모바일 화면은 별도 검수한다. 기존 운영 DNS는 변경하지 않음.
+
 ### 현재 상태 (2026-12-29 — 12월 회의 요청 4가지 + 랜딩에서 세부 페이지로 들어가는 입구 강화, 빌드·화면·Pages 점검 완료, **커밋·push 완료**)
 - `/v7`(KR/EN): ① 헤더·푸터 로고를 지구본 아치형 "MIREYUN GROUP"으로 교체 ② 소식·자료 섹션과 메뉴 삭제 ③ 기술사업화 업무 단계를 연결된 원 6개 도식으로 교체(같은 날 사용자 피드백으로 상담 버튼 중심으로 다시 디자인) ④ 새 주소·팩스 적용(공용 `contact`라 모든 시안과 계열사 사이트에 함께 반영).
 - **세부 페이지 입구 강화(2026-12-29)**: 첫 화면·계열사·업무 단계·고객별 서비스·푸터·메뉴의 계열사 링크를 "법인 색 판 + 흰색 버튼" 하나로 통일. 자세한 내용은 7번 로그.
@@ -219,6 +225,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-30 (Codex — V7 정식 운영 도메인 라우팅)
+- 변경: `next.config.ts`, `src/lib/production-routing.ts`, 공용 `DraftSwitcher.tsx`, V7 그룹 메타데이터 및 국·영문 canonical, `scripts/test-production-routing.mjs`, README 및 환경변수 예제.
+- 기존 V7 구성요소·디자인 CSS·국영문 업무 메뉴·이미지 및 구버전 소스는 변경하지 않음. 솔투/그룹 호스트를 분리하고 구버전의 실제 페이지 URL만 제한하여 공유 이미지 접근을 보존.
+- 검증: Node 24.24.0에서 npm ci·Next 빌드·TypeScript 성공, 변경 파일 ESLint 통과, 실제 Next HTTP Host 헤더 요청 148건 통과. 실도메인 DNS/HTTPS, Vercel 원격 빌드 및 브라우저 모션·상담 메일은 별도 확인.
+- 운영 브랜치 병합 및 DNS 변경 없음. 기존 시안 공유용 정적 빌드도 성공: 시안 허브, V7 전환 버튼, noindex, 영문 제목, V2/V6 출력 확인.
+
 
 ### 2026-12-29 (Claude Code — 랜딩에서 세부 페이지로 들어가는 입구 강화)
 - **요청(회의 의견)**: 랜딩에서 세부 페이지로 들어가는 부분이 약하게 디자인돼 있음, 반드시 개선.

@@ -91,3 +91,13 @@
 - [ ] 이용약관 · 개인정보처리방침 페이지는 기존 사이트에서도 링크가 비어 있어 넣지 않았습니다
 - [ ] 특허맵 섹션의 점 도식은 분석 방식을 설명하는 **개념도**이며 실제 통계가 아닙니다 (화면에도 표기)
 - [ ] 시안 공유용 GitHub Actions(`.github/workflows/deploy-draft.yml`)는 아직 예전 방식(v2만 `/v2/`에 배포)입니다. 통합 구조로 배포하려면 `scripts/deploy-draft.mjs`를 한 번에 `/`·`/v2`·`/v3`·`/v4`를 내보내도록 바꿔야 합니다
+
+## V7 정식 운영 주소 (별도 작업 브랜치)
+
+- 일반 Next.js 배포의 기본 주소 `/`는 V7 그룹, `/en`은 영문 그룹이다.
+- `sol2mireyun.com`, `sol2mireyun.co.kr` 및 각각의 www는 `/`에서 V7 솔투미래연, `/en`에서 영문 솔투미래연을 표시한다. 기존 `/v7/biz/**`, `/v7/en/biz/**` 메뉴 URL은 유지한다.
+- 솔투 도메인에서 그룹·형제 법인 페이지 링크를 누르면 현재 그룹 임시 주소(`https://mireyundesign.vercel.app`)로 이동한다. `mireyun.com` 개통 및 HTTPS 검증 뒤 Vercel 환경변수 `GROUP_SITE_ORIGIN=https://mireyun.com`을 저장하고 재배포하면 그룹 링크와 대표 메타데이터가 정식 주소로 전환된다. `mireyun.com`에서 솔투 링크는 솔투 정식 도메인으로 이동한다.
+- 정식 배포의 V2~V6 페이지 URL은 홈으로 임시 리디렉션한다. 구버전 소스와 V7이 재사용하는 이미지 파일은 삭제하지 않는다. 접근 제한은 페이지 라우팅이며 비공개 저장소나 인증을 대신하지 않는다.
+- GitHub Pages 시안 빌드(`DEPLOY_TARGET=pages`, `NEXT_PUBLIC_DRAFT=1`)는 기존 시안 목록·전환 버튼 및 연락처 마스킹을 유지한다.
+- 검증: `npm ci` → `npm run build` → `npm run start -- --port 3100` → 별도 터미널에서 `node scripts/test-production-routing.mjs`. 실제 DNS를 건드리지 않고 Host 헤더를 모의하여 각 도메인 동작을 검증한다.
+- 연결 전: Vercel 브랜치 미리보기에서 PC·모바일 및 국·영문 메뉴 확인, 실제 도메인 등록 및 DNS 레코드 보존, TLS/상담 메일 발송 별도 확인. 기존 운영 브랜치에는 검토 후에만 병합한다.

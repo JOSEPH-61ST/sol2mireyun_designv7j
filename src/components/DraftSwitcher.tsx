@@ -1,4 +1,4 @@
-import { asset } from "@/lib/env";
+import { asset, IS_DRAFT } from "@/lib/env";
 import { drafts, switcherOrder, type DraftId } from "@/lib/drafts";
 import "./draft-switcher.css";
 
@@ -9,6 +9,7 @@ import "./draft-switcher.css";
  * 시안끼리는 루트 레이아웃이 달라 이동 시 페이지가 새로 열린다 (모션 정리도 자연히 된다).
  */
 export default function DraftSwitcher({ current }: { current: DraftId }) {
+  if (!IS_DRAFT) return null;
   return (
     <nav aria-label="디자인 시안 전환" className="dsw-root">
       <a href={asset("/")} className="dsw-home" aria-label="시안 목록으로">
